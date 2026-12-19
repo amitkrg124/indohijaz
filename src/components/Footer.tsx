@@ -17,7 +17,7 @@ export const Footer: React.FC = () => {
           {/* Column 1: Brand & Introduction */}
           <div className="lg:col-span-4">
             <a href="#/" onClick={(e) => handleLink(e, '/')} className="inline-block">
-              <BrandMark tone="light" />
+              <BrandMark variant="emblem" tone="light" size="footer" />
             </a>
             <p className="mt-5 text-sm leading-relaxed text-[#FAF8F1]/80 max-w-sm">
               {SITE_CONFIG.companyName} is a New Delhi-based travel company focused on Hajj,

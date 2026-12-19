@@ -1,7 +1,19 @@
+export const BRAND_LOGOS = {
+  /** Enhanced horizontal lockup (metallic gold + sky arch) — primary navbar logo */
+  horizontal: '/assets/aistudio/IndoHijaz_Hajj___Umrah_Travel_Logo__2__7960970d.png',
+  /** Flat forest-green horizontal lockup */
+  horizontalFlat: '/assets/aistudio/IndoHijaz_Hajj___Umrah_Travel_Logo_ff38c825.png',
+  /** Stacked vertical emblem lockup — ideal for footer, leadership & contact cards */
+  emblem: '/assets/aistudio/IndoHijaz_Pilgrimage_Travel_Emblem_8512a0f3.png',
+  /** Rounded emerald-and-gold square IH icon — favicon, app icon, CTA seal & fallback */
+  icon: '/assets/aistudio/IndoHijaz_Islamic_Travel_Icon_7f67d464.png',
+} as const;
+
 export const SITE_CONFIG = {
   companyName: 'IndoHijaz Pvt. Ltd.',
   shortName: 'IndoHijaz',
   tagline: 'Hajj & Umrah Pilgrimage Travel Services',
+  logoUrl: BRAND_LOGOS.horizontal,
   founderName: 'Anil Kumar',
   founderTitle: 'Founder & Director',
   phones: [

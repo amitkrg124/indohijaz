@@ -2,10 +2,11 @@ import React from 'react';
 import {ArrowRight, MapPin, Phone, Mail} from 'lucide-react';
 import {SITE_CONFIG, MEDIA_ASSETS, navigateTo} from '../data/siteConfig';
 import {SafeImage} from '../components/SafeImage';
+import {BrandMark} from '../components/BrandMark';
 
 export const AboutPage: React.FC = () => {
   return (
-    <div className="pt-28 pb-20 bg-[#FAF8F1] min-h-screen">
+    <div className="pt-32 pb-20 bg-[#FAF8F1] min-h-screen">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Intro Header */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
@@ -83,6 +84,9 @@ export const AboutPage: React.FC = () => {
         <section className="mt-20 bg-[#0B2F27] text-[#FAF8F1] pattern-lattice-dark p-8 sm:p-12 lg:p-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5">
+              <div className="mb-6">
+                <BrandMark variant="emblem" tone="light" size="footer" />
+              </div>
               <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#C5A15A] mb-2">
                 Leadership
               </p>

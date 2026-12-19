@@ -24,6 +24,7 @@ import {
 } from '../data/packages';
 import {PackageCard} from '../components/PackageCard';
 import {SafeImage} from '../components/SafeImage';
+import {BrandMark} from '../components/BrandMark';
 
 export const HomePage: React.FC = () => {
   const [quickJourney, setQuickJourney] = useState<'Umrah' | 'Hajj'>('Umrah');
@@ -39,29 +40,33 @@ export const HomePage: React.FC = () => {
   return (
     <div>
       {/* SECTION 2: HERO SECTION WITH FIXED PARALLAX */}
-      <section className="relative min-h-[88vh] flex flex-col justify-between pt-24 pb-12 overflow-hidden bg-[#0B2F27]">
+      <section className="relative min-h-[88vh] flex flex-col justify-between pt-32 pb-12 overflow-hidden bg-[#0B2F27]">
         {/* Background Layer */}
         <div
           className="absolute inset-0 z-0 hero-parallax"
           style={{backgroundImage: `url(${MEDIA_ASSETS.heroKaaba})`}}
           aria-hidden="true"
         />
-        {/* Measured Contrast Overlay */}
+        {/* Measured Directional Contrast Overlays — deep on text side, open over the Kaaba */}
         <div
-          className="absolute inset-0 z-10 bg-gradient-to-b from-[#0B2F27]/72 via-[#0B2F27]/48 to-[#0B2F27]/82"
+          className="absolute inset-0 z-10 bg-gradient-to-r from-[#061c17]/92 via-[#092821]/72 to-[#0B2F27]/22"
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-0 z-10 bg-gradient-to-b from-[#061c17]/70 via-transparent to-[#061c17]/82"
           aria-hidden="true"
         />
 
-        {/* Centered Dignified Content */}
+        {/* Dignified High-Contrast Hero Content */}
         <div className="relative z-20 max-w-7xl mx-auto px-5 sm:px-8 w-full flex-1 flex flex-col justify-center py-12 lg:py-16">
-          <div className="max-w-3xl">
-            <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#C5A15A] mb-5">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-[0.2em] uppercase text-[#E2C278] mb-5 drop-shadow-[0_1px_8px_rgba(0,0,0,0.6)]">
               IndoHijaz Pvt. Ltd. · New Delhi, India
             </p>
-            <h1 className="font-serif text-[clamp(2.65rem,5.2vw,4.5rem)] font-medium leading-[1.08] tracking-[-0.01em] text-[#FAF8F1]">
+            <h1 className="font-serif text-[clamp(2.65rem,5.2vw,4.5rem)] font-semibold leading-[1.08] tracking-[-0.01em] text-white drop-shadow-[0_2px_18px_rgba(0,0,0,0.5)]">
               Your Sacred Journey Begins With Us.
             </h1>
-            <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#FAF8F1]/88 max-w-2xl">
+            <p className="mt-6 text-base sm:text-lg leading-relaxed text-[#FAF8F1] max-w-xl drop-shadow-[0_1px_12px_rgba(0,0,0,0.55)]">
               Experience a spiritually fulfilling Hajj and Umrah journey with thoughtfully arranged
               pilgrimage packages, dedicated assistance and care at every step.
             </p>
@@ -73,7 +78,7 @@ export const HomePage: React.FC = () => {
                   e.preventDefault();
                   navigateTo('/umrah-packages');
                 }}
-                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#C5A15A] text-[#0B2F27] text-sm font-semibold rounded-sm hover:bg-[#d4b36d] transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#D4B063] text-[#08201b] text-sm font-semibold rounded-sm shadow-sm hover:bg-[#e1c079] transition-colors whitespace-nowrap"
               >
                 Explore Umrah Packages
                 <ArrowRight className="w-4 h-4" />
@@ -84,14 +89,14 @@ export const HomePage: React.FC = () => {
                   e.preventDefault();
                   navigateTo('/contact');
                 }}
-                className="inline-flex items-center gap-2 px-6 py-3.5 border border-[#FAF8F1]/45 text-[#FAF8F1] text-sm font-medium rounded-sm hover:bg-white/10 transition-colors whitespace-nowrap"
+                className="inline-flex items-center gap-2 px-6 py-3.5 bg-[#061c17]/55 backdrop-blur-sm border border-[#FAF8F1]/65 text-white text-sm font-medium rounded-sm hover:bg-[#061c17]/80 transition-colors whitespace-nowrap"
               >
                 Talk to Our Team
               </a>
             </div>
 
-            <p className="mt-7 text-xs sm:text-sm tracking-wide text-[#FAF8F1]/80 flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#C5A15A] shrink-0" />
+            <p className="mt-7 text-xs sm:text-sm tracking-wide text-[#FAF8F1] flex items-center gap-2 drop-shadow-[0_1px_8px_rgba(0,0,0,0.55)]">
+              <ShieldCheck className="w-4 h-4 text-[#E2C278] shrink-0" />
               <span>Guidance, Care &amp; Assistance Throughout Your Sacred Journey.</span>
             </p>
           </div>
@@ -484,6 +489,9 @@ export const HomePage: React.FC = () => {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="bg-white border border-[#242824]/12 p-8 sm:p-12 lg:p-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#242824]/12 pb-6 lg:pb-0 lg:pr-10">
+              <div className="mb-4">
+                <BrandMark variant="emblem" tone="dark" size="card" />
+              </div>
               <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#9D7C3B] mb-2">
                 Leadership Behind IndoHijaz
               </p>
@@ -555,6 +563,9 @@ export const HomePage: React.FC = () => {
       {/* SECTION 10: FINAL CTA */}
       <section className="py-20 lg:py-24 bg-[#064E3B] text-[#FAF8F1] pattern-lattice-dark">
         <div className="max-w-4xl mx-auto px-5 sm:px-8 text-center">
+          <div className="flex justify-center mb-6">
+            <BrandMark variant="icon" size="seal" />
+          </div>
           <p className="text-xs font-medium tracking-[0.2em] uppercase text-[#C5A15A] mb-3">
             Begin Planning
           </p>

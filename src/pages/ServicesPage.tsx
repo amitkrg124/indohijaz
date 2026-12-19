@@ -5,7 +5,7 @@ import {buildWhatsAppUrl, navigateTo} from '../data/siteConfig';
 
 export const ServicesPage: React.FC = () => {
   return (
-    <div className="pt-28 pb-20 bg-[#FAF8F1] min-h-screen">
+    <div className="pt-32 pb-20 bg-[#FAF8F1] min-h-screen">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="max-w-3xl">
           <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#9D7C3B] mb-2.5">

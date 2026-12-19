@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import {Compass} from 'lucide-react';
+import {BRAND_LOGOS} from '../data/siteConfig';
 
 interface SafeImageProps {
   src: string;
@@ -25,7 +25,12 @@ export const SafeImage: React.FC<SafeImageProps> = ({
         aria-label={alt}
         className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#0B2F27] via-[#064E3B] to-[#114235] text-[#FAF8F1] p-6 text-center ${className}`}
       >
-        <Compass className="w-7 h-7 text-[#C5A15A] mb-2 opacity-85" strokeWidth={1.35} />
+        <img
+          src={BRAND_LOGOS.icon}
+          alt=""
+          aria-hidden="true"
+          className="w-14 h-14 object-contain mb-3 opacity-95"
+        />
         <span className="font-serif text-lg tracking-wide text-[#FAF8F1]/95">
           {fallbackTitle || alt}
         </span>

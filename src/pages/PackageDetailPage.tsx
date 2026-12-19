@@ -43,7 +43,7 @@ export const PackageDetailPage: React.FC<PackageDetailPageProps> = ({slug}) => {
   const categoryRoute = pkg.category === 'Umrah' ? '/umrah-packages' : '/hajj-packages';
 
   return (
-    <div className="pt-24 pb-20 bg-[#FAF8F1] min-h-screen">
+    <div className="pt-28 pb-20 bg-[#FAF8F1] min-h-screen">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Breadcrumb */}
         <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs text-[#555A54] mb-6 flex-wrap">

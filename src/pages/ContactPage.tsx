@@ -2,10 +2,11 @@ import React from 'react';
 import {Phone, Mail, MapPin, MessageCircle} from 'lucide-react';
 import {SITE_CONFIG, buildWhatsAppUrl} from '../data/siteConfig';
 import {EnquiryForm} from '../components/EnquiryForm';
+import {BrandMark} from '../components/BrandMark';
 
 export const ContactPage: React.FC = () => {
   return (
-    <div className="pt-28 pb-20 bg-[#FAF8F1] min-h-screen">
+    <div className="pt-32 pb-20 bg-[#FAF8F1] min-h-screen">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         <div className="max-w-3xl mb-12">
           <p className="text-xs font-medium tracking-[0.18em] uppercase text-[#9D7C3B] mb-2.5">
@@ -24,6 +25,9 @@ export const ContactPage: React.FC = () => {
           {/* Verified Contact Details Column */}
           <div className="lg:col-span-5 space-y-6">
             <div className="bg-white border border-[#242824]/12 p-7 sm:p-8 space-y-6">
+              <div className="pb-5 border-b border-[#242824]/10 flex justify-start">
+                <BrandMark variant="emblem" tone="dark" size="sm" />
+              </div>
               <div>
                 <span className="text-[11px] font-medium tracking-[0.16em] uppercase text-[#9D7C3B]">
                   Office Address

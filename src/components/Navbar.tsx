@@ -19,8 +19,6 @@ export const Navbar: React.FC<NavbarProps> = ({currentPath}) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  const isHomeHeroTop = currentPath === '/' && !scrolled && !mobileOpen;
-
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
@@ -42,21 +40,19 @@ export const Navbar: React.FC<NavbarProps> = ({currentPath}) => {
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled || mobileOpen
-          ? 'bg-white/95 backdrop-blur-md shadow-sm border-b border-[#242824]/10'
-          : isHomeHeroTop
-            ? 'bg-[#0B2F27]/35 backdrop-blur-md border-b border-white/15'
-            : 'bg-[#FAF8F1]/85 backdrop-blur-md border-b border-[#242824]/8'
+          ? 'bg-white/98 backdrop-blur-md shadow-sm border-b border-[#064E3B]/14'
+          : 'bg-white/96 backdrop-blur-md border-b border-[#064E3B]/10'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-5 sm:px-8 h-18 flex items-center justify-between gap-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-8 h-[76px] sm:h-[86px] lg:h-[92px] flex items-center justify-between gap-4 sm:gap-6">
+        {/* Zone 1: Prominent Official IndoHijaz Horizontal Logo */}
         <a
           href="#/"
           onClick={(e) => handleNav(e, '/')}
-          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A15A] rounded-sm"
+          className="focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A15A] rounded-sm shrink-0 flex items-center py-1"
           aria-label="IndoHijaz Pvt. Ltd. — Home"
         >
-          <BrandMark tone={isHomeHeroTop ? 'light' : 'dark'} />
+          <BrandMark variant="horizontal" tone="dark" size="nav" />
         </a>
 
         {/* Zone 2: 5 concise single-line navigation links */}
@@ -76,13 +72,9 @@ export const Navbar: React.FC<NavbarProps> = ({currentPath}) => {
                 href={`#${link.path}`}
                 onClick={(e) => handleNav(e, link.path)}
                 className={`text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-200 pb-0.5 border-b ${
-                  isHomeHeroTop
-                    ? isActive
-                      ? 'text-white border-[#C5A15A]'
-                      : 'text-white/90 border-transparent hover:text-white hover:border-white/50'
-                    : isActive
-                      ? 'text-[#064E3B] border-[#064E3B]'
-                      : 'text-[#242824]/80 border-transparent hover:text-[#064E3B] hover:border-[#C5A15A]'
+                  isActive
+                    ? 'text-[#064E3B] border-[#064E3B]'
+                    : 'text-[#242824]/85 border-transparent hover:text-[#064E3B] hover:border-[#C5A15A]'
                 }`}
               >
                 {link.label}
@@ -96,11 +88,7 @@ export const Navbar: React.FC<NavbarProps> = ({currentPath}) => {
           <a
             href="#/contact"
             onClick={(e) => handleNav(e, '/contact')}
-            className={`hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium rounded-sm whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A15A] ${
-              isHomeHeroTop
-                ? 'bg-[#C5A15A] text-[#0B2F27] hover:bg-[#d3b26d]'
-                : 'bg-[#064E3B] text-[#FAF8F1] hover:bg-[#0B2F27]'
-            }`}
+            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium rounded-sm whitespace-nowrap shrink-0 transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#C5A15A] bg-[#064E3B] text-[#FAF8F1] hover:bg-[#0B2F27]"
           >
             Enquire Now
           </a>
@@ -108,11 +96,7 @@ export const Navbar: React.FC<NavbarProps> = ({currentPath}) => {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className={`lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm transition-colors ${
-              isHomeHeroTop
-                ? 'text-white hover:bg-white/15'
-                : 'text-[#0B2F27] hover:bg-[#064E3B]/8'
-            }`}
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm text-[#0B2F27] hover:bg-[#064E3B]/8 transition-colors"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >

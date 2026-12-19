@@ -15,7 +15,7 @@ export const UmrahPackagesPage: React.FC = () => {
       : UMRAH_PACKAGES.filter((pkg) => pkg.tierLabel === activeFilter);
 
   return (
-    <div className="pt-28 pb-20 bg-[#FAF8F1] min-h-screen">
+    <div className="pt-32 pb-20 bg-[#FAF8F1] min-h-screen">
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
         {/* Page Header */}
         <div className="max-w-3xl">
